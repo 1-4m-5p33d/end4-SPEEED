@@ -84,8 +84,11 @@ home = os.environ["HOME_DIR"]
 wall = os.environ["WALL_DST"]
 backup_dir = os.environ["BACKUP_DIR"]
 
-for root, _dirs, names in os.walk(files_dir):
+for root, dirs, names in os.walk(files_dir):
+    dirs[:] = [dirname for dirname in dirs if dirname != "__pycache__"]
     for name in names:
+        if name.endswith((".pyc", ".pyo")):
+            continue
         src = os.path.join(root, name)
         rel = os.path.relpath(src, files_dir)
         dst = os.path.join(home, rel)
@@ -96,11 +99,16 @@ for root, _dirs, names in os.walk(files_dir):
             os.makedirs(os.path.dirname(b), exist_ok=True)
             shutil.copy2(dst, b)
 
-        with open(src, encoding="utf-8") as f:
-            text = f.read()
-        text = text.replace("@HOME@", home).replace("@WALLPAPER@", wall)
-        with open(dst, "w", encoding="utf-8") as f:
-            f.write(text)
+        try:
+            with open(src, encoding="utf-8") as f:
+                contents = f.read()
+        except UnicodeDecodeError:
+            shutil.copy2(src, dst)
+        else:
+            contents = contents.replace("@HOME@", home).replace("@WALLPAPER@", wall)
+            with open(dst, "w", encoding="utf-8") as f:
+                f.write(contents)
+            shutil.copymode(src, dst)
         print("installed", rel)
 PY
 fi
