@@ -16,9 +16,14 @@ the line being sung, and wraps longer lines so they remain readable.
 
 ## Clock calendar
 
-Click the bar clock to open a month calendar. Select a day to see events from the
-same Akonadi calendars used by Merkuro, or open Merkuro to manage them. The
-popover and event reader live in `personal/files/`; `install-calendar-hook.py`
+Click the bar clock to open an interactive month calendar. Use the arrows to
+change months, then select a day to see its events. Dots mark dates with events
+from the same Akonadi calendars used by Merkuro. The **Open Merkuro** button
+opens the calendar app to manage events.
+
+![Clock popover showing the interactive calendar and Merkuro events](screenshots/clock-calendar-merkuro.png)
+
+The popover and event reader live in `personal/files/`; `install-calendar-hook.py`
 connects both horizontal and vertical bar clocks to the popover after the base
 setup runs. On Arch, `apply.sh` installs `akonadi-calendar-tools` if needed.
 
