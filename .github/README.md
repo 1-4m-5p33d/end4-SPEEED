@@ -24,7 +24,7 @@ weekend of tweaking.
 - **Wallpaper + Material You theme** — the wallpaper above, with colors
   generated from it by matugen.
 - **Clock** — digital, vertical, freely placed (position lives in
-  `~/.config/illogical-impulse/config.json`).
+  `~/.config/illogical-impulse/config.json`), with a clickable calendar.
 - **Hyprland user layer** — touchpad scroll factor, the shadow
   `render_power` fix, and a fix so using Super as a modifier
   (`Super+W`, `Super+V`, `Super+.`, …) no longer opens the overview.
@@ -36,6 +36,14 @@ weekend of tweaking.
   LRCLIB.
 
 ![Media card showing synchronized lyrics](/personal/screenshots/synced-lyrics.png)
+
+### Clock calendar
+
+Click the bar clock to open an interactive month calendar. Browse months, select
+a day to see its events, and open Merkuro to manage them. Event dates are marked
+with dots, using the same Akonadi calendars as Merkuro.
+
+![Clock popover showing the calendar and Merkuro events](../personal/screenshots/clock-calendar-merkuro.png)
 
 ### AI sidebar
 
@@ -82,9 +90,9 @@ cd end4-SPEEED
 
 `./setup install` installs the base dotfiles and dependencies.
 `./personal/apply.sh` then applies my overlay (Hyprland custom files, shell
-config, wallpaper, lock screen, AI sidebar, and voice typing) and regenerates
-the color scheme from the wallpaper. Restart Quickshell after applying the
-overlay so its UI integrations load.
+config, wallpaper, lock screen, clock calendar, AI sidebar, and voice typing)
+and regenerates the color scheme from the wallpaper. Restart Quickshell after
+applying the overlay so its UI integrations load.
 
 API keys are stored in the system keyring, not in this repo. Select the desired
 model in the AI sidebar and use `/key` to set its Token Harbor key; select a
