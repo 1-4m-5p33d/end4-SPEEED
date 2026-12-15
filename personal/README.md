@@ -14,15 +14,25 @@ the line being sung, and wraps longer lines so they remain readable.
 
 ![Media card showing synchronized lyrics](screenshots/synced-lyrics.png)
 
+## Clock calendar
+
+Click the bar clock to open a month calendar. Select a day to see events from the
+same Akonadi calendars used by Merkuro, or open Merkuro to manage them. The
+popover and event reader live in `personal/files/`; `install-calendar-hook.py`
+connects both horizontal and vertical bar clocks to the popover after the base
+setup runs. On Arch, `apply.sh` installs `akonadi-calendar-tools` if needed.
+
 ## What is tracked
 
 ```
 personal/
 ├── apply.sh                 installs this overlay onto the current machine
 ├── capture.sh               copies my live config back into this directory
+├── install-calendar-hook.py patches the installed clock widgets
 ├── files/                   mirrors the paths under $HOME
 │   └── .config/
 │       ├── illogical-impulse/config.json      wallpaper, clock x/y, bar, theme, ...
+│       ├── quickshell/ii/                     personal calendar and shell widgets
 │       └── hypr/
 │           ├── custom/*.lua                   Hyprland user layer (keybinds, general, ...)
 │           ├── hyprlock.conf                  12-hour lock clock
@@ -52,8 +62,9 @@ git clone git@github.com:1-4m-5p33d/end4-SPEEED.git
 cd end4-SPEEED
 ./setup install
 
-# 2. log into Hyprland, then apply my overlay
-./personal/apply.sh
+# 2. log into Hyprland, then apply my overlay from personal/
+cd personal
+./apply.sh
 ```
 
 `apply.sh` also runs `switchwall.sh --image <wallpaper>` so matugen regenerates
@@ -134,6 +145,11 @@ error if it no longer matches; in that case the hook in
 Quickshell if the card does not reload automatically. A clean Git merge cannot
 guarantee compatibility with future upstream shell changes.
 
+The calendar uses the same pattern: its files and clock hook are stored only in
+`personal/`. Reapplying the overlay restores it after `./setup install` updates
+the installed shell. If upstream changes the clock widgets, the hook stops with
+an error so the integration can be reviewed.
+
 ## Saving new changes
 
 Change things in the UI as usual, then:
@@ -143,6 +159,9 @@ Change things in the UI as usual, then:
 git diff -- personal
 git add personal && git commit -m "personal: update config"
 ```
+
+`capture.sh` saves UI settings and Hyprland custom files. Edit the calendar QML
+and event reader under `personal/files/` to keep code changes across reinstalls.
 
 ## Intentionally NOT tracked
 

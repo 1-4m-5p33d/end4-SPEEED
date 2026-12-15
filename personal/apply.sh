@@ -10,6 +10,7 @@
 #   - ~/.config/hypr/hyprlock.conf       (12-hour clock)
 #   - ~/.config/hypr/hyprlock/colors.conf
 #   - ~/.config/illogical-impulse/config.json  (wallpaper, clock position, bar, ...)
+#   - ~/.config/quickshell/ii clock calendar and Merkuro event reader
 #   - the wallpaper image into your XDG Pictures dir
 #
 # It deliberately does NOT touch:
@@ -33,6 +34,17 @@ run() { if $DRY_RUN; then say "[dry-run] $*"; else "$@"; fi; }
 if [[ ! -d "$HOME/.config/hypr/custom" ]]; then
     say "warning: ~/.config/hypr/custom not found."
     say "         Run './setup install' from this repo first."
+fi
+
+# The clock calendar reads the same Akonadi collections as Merkuro.
+if ! command -v konsolekalendar >/dev/null 2>&1 \
+        || ! konsolekalendar --export-list >/dev/null 2>&1; then
+    if command -v pacman >/dev/null 2>&1; then
+        run sudo pacman -S --needed akonadi-calendar-tools
+    else
+        say "error: install a package providing konsolekalendar, then re-run ./personal/apply.sh"
+        exit 1
+    fi
 fi
 
 # --- Wallpaper target -------------------------------------------------------
@@ -93,11 +105,17 @@ for root, _dirs, names in os.walk(files_dir):
 PY
 fi
 
-# --- Personal lyrics in the upstream media card -----------------------------
+# --- Calendar clock integration ---------------------------------------------
 # Only patch recognized upstream files; a changed upstream layout requires review.
-MEDIA_DIR="$HOME/.config/quickshell/ii/modules/ii/mediaControls"
 HOOK_ARGS=()
 if $DRY_RUN; then HOOK_ARGS+=(--dry-run); fi
+if ! python3 "$PERSONAL_DIR/install-calendar-hook.py" "${HOOK_ARGS[@]}" "$HOME/.config/quickshell/ii"; then
+    say "warning: calendar clock integration could not be applied; inspect the upstream clock widgets."
+    exit 1
+fi
+
+# --- Personal lyrics in the upstream media card -----------------------------
+MEDIA_DIR="$HOME/.config/quickshell/ii/modules/ii/mediaControls"
 if ! python3 "$PERSONAL_DIR/install-lyrics-hook.py" "${HOOK_ARGS[@]}" "$MEDIA_DIR"; then
     say "warning: lyrics integration could not be applied; inspect the upstream media controls before updating the hook."
     exit 1
